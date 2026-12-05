@@ -1,0 +1,173 @@
+/* ============================================================
+   h4d35 — style.css
+   IBM Plex Mono · paper background · file browser
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap');
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --paper:      #f0ece4;
+    --ink:        #1a1a1a;
+    --ink-faint:  #aaa9a5;
+    --ink-mid:    #6b6966;
+    --red:        #c0392b;
+    --rule:       #d6d2cb;
+    --mono:       'IBM Plex Mono', monospace;
+}
+
+html {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    min-height: 100vh;
+}
+
+/* ---- SITE WRAP ---- */
+.site-wrap {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+}
+
+
+/* ---- HEADER ---- */
+header {
+    margin-bottom: 40px;
+}
+
+.path {
+    font-size: 11px;
+    color: var(--ink-faint);
+    letter-spacing: 0.04em;
+    margin-bottom: 16px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    border-bottom: 1px solid var(--rule);
+}
+
+.file-tab {
+    font-family: var(--mono);
+    font-size: 13px;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--ink-mid);
+    padding: 8px 16px 7px;
+    cursor: pointer;
+    margin-bottom: -1px;
+    transition: color 0.15s;
+    white-space: nowrap;
+}
+
+.file-tab:hover {
+    color: var(--ink);
+}
+
+.file-tab.active {
+    color: var(--red);
+    border-bottom-color: var(--red);
+}
+
+
+/* ---- PAGES ---- */
+.page {
+    display: none;
+    animation: fade-in 0.18s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.file-meta {
+    font-size: 11px;
+    color: var(--ink-faint);
+    margin-bottom: 32px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--rule);
+    letter-spacing: 0.03em;
+}
+
+.file-body pre {
+    font-family: var(--mono);
+    font-size: 13.5px;
+    line-height: 1.85;
+    color: var(--ink);
+    white-space: pre-wrap;
+    word-break: break-word;
+    max-width: 68ch;
+}
+
+/* em dashes and rules look better slightly faded */
+.file-body pre {
+    color: #242220;
+}
+
+/* checkboxes in crazy ideas */
+.file-body pre {
+    /* handled inline — [ ] vs [x] */
+}
+
+
+/* ---- FOOTER ---- */
+footer {
+    margin-top: 72px;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--ink-faint);
+}
+
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 520px) {
+    html { font-size: 13px; }
+    .site-wrap { padding: 32px 16px 60px; }
+
+    nav { gap: 0; }
+    .file-tab { padding: 8px 10px 7px; font-size: 12px; }
+
+    footer { flex-direction: column; gap: 4px; }
+}
+
+/* ---- SELECTION ---- */
+::selection {
+    background: rgba(192, 57, 43, 0.15);
+    color: var(--ink);
+}
+
+/* ---- FOCUS ---- */
+.file-tab:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 2px;
+}
+
+/* ---- REDUCED MOTION ---- */
+@media (prefers-reduced-motion: reduce) {
+    .page { animation: none; }
+}
