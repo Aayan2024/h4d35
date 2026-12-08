@@ -273,3 +273,228 @@ html.hellfire ::selection {
     .page { animation: none; }
     html, html.hellfire body::before { transition: none; }
 }
+
+
+/* ============================================================
+   CRAZY IDEAS — ratings + comment section
+   ============================================================ */
+
+.ideas-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 8px;
+}
+
+.idea-item {
+    padding: 18px 0 16px;
+    border-bottom: 1px solid var(--rule);
+    transition: border-color 0.3s;
+}
+
+.idea-text {
+    font-family: var(--mono);
+    font-size: 13.5px;
+    line-height: 1.85;
+    color: var(--ink);
+    max-width: 68ch;
+    margin-bottom: 12px;
+    transition: color 0.3s;
+}
+
+.idea-status {
+    color: var(--ink-mid);
+    margin-right: 6px;
+    font-size: 12px;
+}
+
+.idea-done {
+    color: var(--accent);
+}
+
+/* Rating row */
+.idea-rating {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.rating-label {
+    font-size: 10px;
+    color: var(--ink-faint);
+    letter-spacing: 0.08em;
+    text-transform: lowercase;
+    white-space: nowrap;
+}
+
+.rating-boxes {
+    display: flex;
+    gap: 4px;
+}
+
+.rbox {
+    font-family: var(--mono);
+    font-size: 11px;
+    width: 26px;
+    height: 26px;
+    background: transparent;
+    border: 1px solid var(--rule);
+    color: var(--ink-faint);
+    cursor: pointer;
+    transition: background 0.12s, color 0.12s, border-color 0.12s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    line-height: 1;
+}
+
+.rbox:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.rbox.selected {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--paper);
+}
+
+html.hellfire .rbox.selected {
+    color: #fff;
+}
+
+/* fill boxes up to selected */
+.rbox.filled {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.rating-chosen {
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 0.06em;
+    min-width: 32px;
+}
+
+
+/* ---- COMMENT SECTION ---- */
+.comment-section {
+    margin-top: 48px;
+    padding-top: 0;
+    max-width: 68ch;
+}
+
+.comment-rule {
+    height: 1px;
+    background: var(--rule);
+    margin-bottom: 28px;
+    transition: background 0.3s;
+}
+
+.comment-heading {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--ink-mid);
+    text-transform: lowercase;
+    margin-bottom: 6px;
+}
+
+.comment-sub {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-faint);
+    line-height: 1.7;
+    margin-bottom: 28px;
+    transition: color 0.3s;
+}
+
+.comment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.cf-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.cf-row label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--ink-faint);
+    letter-spacing: 0.08em;
+    text-transform: lowercase;
+}
+
+.cf-opt {
+    color: var(--ink-faint);
+    opacity: 0.6;
+}
+
+.cf-row input,
+.cf-row textarea {
+    font-family: var(--mono);
+    font-size: 13px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--rule);
+    color: var(--ink);
+    padding: 6px 0;
+    outline: none;
+    resize: none;
+    transition: border-color 0.2s, color 0.3s;
+    line-height: 1.6;
+}
+
+.cf-row input:focus,
+.cf-row textarea:focus {
+    border-bottom-color: var(--accent);
+}
+
+.cf-row input::placeholder,
+.cf-row textarea::placeholder {
+    color: var(--ink-faint);
+    opacity: 0.5;
+}
+
+.cf-submit {
+    font-family: var(--mono);
+    font-size: 12px;
+    background: transparent;
+    border: 1px solid var(--rule);
+    color: var(--ink-mid);
+    padding: 8px 20px;
+    cursor: pointer;
+    letter-spacing: 0.06em;
+    align-self: flex-start;
+    transition: border-color 0.2s, color 0.2s;
+}
+
+.cf-submit:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.cf-sent {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.06em;
+}
+
+.cf-sent.hidden { display: none; }
+
+/* hellfire adjustments */
+html.hellfire .rbox {
+    border-color: #a01010;
+}
+
+html.hellfire .cf-row input,
+html.hellfire .cf-row textarea {
+    border-bottom-color: #a01010;
+}
