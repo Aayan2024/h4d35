@@ -1,0 +1,199 @@
+/* ============================================================
+   gateway.css — the fork in the road
+   Left half  → fun/   (dark path)
+   Right half → tech/  (yellow brick road)
+   ============================================================ */
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --ash:   #f5ede0;
+    --gold:  #f2c744;
+    --mono:  'IBM Plex Mono', monospace;
+}
+
+html, body {
+    height: 100%;
+    background: #000;
+    color: var(--ash);
+    font-family: var(--mono);
+    -webkit-font-smoothing: antialiased;
+}
+
+.gateway {
+    position: relative;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    overflow: hidden;
+    background: #000 url('fork.png') center / cover no-repeat;
+}
+
+
+/* ---- HEADING ---- */
+.gateway-head {
+    position: absolute;
+    top: 7vh;
+    left: 0;
+    right: 0;
+    text-align: center;
+    z-index: 3;
+    pointer-events: none;
+    padding: 0 20px;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.85);
+}
+
+.gateway-head h1 {
+    font-size: clamp(22px, 3.4vw, 38px);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+}
+
+.gateway-head p {
+    margin-top: 8px;
+    font-size: clamp(11px, 1.2vw, 13px);
+    opacity: 0.75;
+}
+
+
+/* ---- THE TWO HALVES ---- */
+.path {
+    position: relative;
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0 24px 14vh;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* shade layer — lifts on hover */
+.path::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.25) 55%, rgba(0, 0, 0, 0.15) 100%);
+    transition: opacity 0.45s ease;
+}
+
+.path:hover::before,
+.path:focus-visible::before {
+    opacity: 0.35;
+}
+
+/* thin seam where the paths split */
+.path-tech {
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+
+/* ---- LABELS ---- */
+.path-label {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+    max-width: 340px;
+    transition: transform 0.35s ease;
+}
+
+.path:hover .path-label,
+.path:focus-visible .path-label {
+    transform: translateY(-6px);
+}
+
+.path-name {
+    font-size: clamp(20px, 2.6vw, 30px);
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+}
+
+.path-desc {
+    font-size: clamp(11px, 1.15vw, 13px);
+    line-height: 1.7;
+    opacity: 0.8;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.95);
+}
+
+.path-go {
+    margin-top: 4px;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.path:hover .path-go,
+.path:focus-visible .path-go {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* each path keeps its own accent */
+.path-tech .path-go,
+.path-tech:hover .path-name {
+    color: var(--gold);
+}
+
+.path-fun .path-go {
+    color: #d9d9d9;
+}
+
+.path:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: -6px;
+}
+
+
+/* ---- FOOTER ---- */
+.gateway-foot {
+    position: absolute;
+    bottom: 3vh;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    opacity: 0.45;
+    z-index: 3;
+    pointer-events: none;
+}
+
+
+/* ---- PHONES: stack the paths, each half shows its own side of the photo ---- */
+@media (max-width: 700px) {
+    .gateway {
+        flex-direction: column;
+        background: #000;
+    }
+
+    .path {
+        padding-bottom: 6vh;
+        background-image: url('fork.png');
+        background-size: cover;
+    }
+
+    .path-fun  { background-position: 12% center; }
+    .path-tech { background-position: 88% center; border-left: none; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+
+    .gateway-head { top: 3.5vh; }
+
+    /* no hover on touch, so keep the arrow visible */
+    .path-go { opacity: 0.9; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .path::before, .path-label, .path-go { transition: none; }
+}
