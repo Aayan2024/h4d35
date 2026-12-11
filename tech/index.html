@@ -1,34 +1,621 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#8f0806">
-  <title>HELLGATE — a tiny adventure</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>aayan — h4d35</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="shell">
-    <header class="topbar"><a class="back" href="../index.html">← back to tech</a><div class="brand">HELL<span>GATE</span></div><div class="status"><i></i> THE UNDERWORLD IS OPEN</div></header>
-    <section class="game-frame" aria-label="Hellgate game">
-      <canvas id="game" width="960" height="540" aria-label="Hellgate game world"></canvas>
-      <div class="scanlines"></div>
-      <div id="hud" class="hud hidden"><div class="hud-left"><span class="tiny-label">SOUL</span><div id="health" class="hearts">♥ ♥ ♥</div></div><div id="location" class="location">THE ASHEN GATE</div><div class="hud-right"><span class="tiny-label">INVENTORY</span><span id="inventory">—</span></div></div>
-      <div id="screen" class="screen">
-        <div class="screen-card intro-card">
-          <p class="eyebrow">A VERY UNWISE SIDE QUEST</p><h1>HELL<span>GATE</span></h1>
-          <p class="intro-copy">A princess. A dragon. Several deeply unhelpful people.<br>And you, apparently.</p>
-          <div class="pixel-gate" aria-hidden="true"><div class="gate-arch"><div class="gate-door"><b>✦</b></div></div></div>
-          <button id="enter" class="primary">ENTER THE GATE <span>→</span></button>
-          <p class="micro">BEST PLAYED WITH A KEYBOARD · SOUND OPTIONAL</p>
-        </div>
-      </div>
-      <div id="dialogue" class="dialogue hidden"><div class="speaker-row"><img id="speaker-img" alt=""><div><div id="speaker-name" class="speaker-name">THE WIZARD</div><div id="speaker-role" class="speaker-role">POTION KEEPER</div></div><button id="close-dialogue" class="close" aria-label="Close dialogue">×</button></div><p id="dialogue-text"></p><div id="dialogue-choices" class="choices"></div></div>
-      <div id="battle" class="battle hidden"><div class="battle-title">A RUDE INTERRUPTION</div><div class="battle-scene"><img id="enemy-img" alt="Enemy"><div><div id="enemy-name" class="enemy-name">THE VAMPIRE</div><div class="enemy-health"><span id="enemy-health-fill"></span></div><p id="battle-copy">It looks hungry. You look inconvenient.</p></div></div><div class="battle-actions"><button id="attack" class="primary">ATTACK</button><button id="use-potion" class="secondary">USE POTION</button><button id="flee" class="secondary">TACTICAL RETREAT</button></div></div>
-      <div id="toast" class="toast hidden"></div>
-    </section>
-    <footer class="foot"><span>↑ ↓ ← → / WASD TO MOVE</span><span>E TO INTERACT</span><span>MADE OF PIXELS & QUESTIONABLE DECISIONS</span></footer>
-  </main>
-  <script src="js/game.js"></script>
+
+    <div class="site-wrap">
+
+        <!-- FILE BROWSER HEADER -->
+        <header>
+            <div class="header-top">
+                <div class="path">~/aayan/h4d35/</div>
+                <button id="hellfire-toggle" aria-label="Toggle hellfire mode">☀ PAPER</button>
+            </div>
+            <nav>
+                <button class="file-tab active" data-page="home">home.txt</button>
+                <button class="file-tab" data-page="projects">projects.txt</button>
+                <button class="file-tab" data-page="techstack">tech stack.txt</button>
+                <button class="file-tab" data-page="crazyideas">crazy ideas.txt</button>
+                <button class="file-tab" data-page="blogs">blogs.txt</button>
+            </nav>
+        </header>
+
+        <!-- FILE CONTENT AREA -->
+        <main>
+
+            <!-- home.txt -->
+            <article class="page active" id="page-home">
+                <div class="file-meta">home.txt — last modified Dec 2026 — 1.2kb</div>
+                <div class="file-body">
+<pre>
+AAYAN
+——————
+
+Typically would call me-self a software engineer,
+in the plethora of CSE, even so
+haven't found a path I'd like to steer-
+there's a variety to what I know;
+    
+building things that probably shouldn't exist,
+using the little knowledge I possess.
+typical projects fade away like mist;
+what lingers are unfinished ideas turned into a mess.
+    
+this place is an abode, if you will,
+a drawer of sorts-
+of my creations and ideas, an uncanny hill
+consisting of my idealistic torts and distorts.
+
+
+WHAT YOU'LL FIND HERE
+——————————————————————
+
+  projects.txt    — things I built or broke
+  tech stack.txt  — tools I actually use
+  crazy ideas.txt — things I want to build
+  blogs.txt       — things I needed to say
+
+
+ELSEWHERE
+——————————
+
+  github    →   github.com/Aayan2024
+  the crypt →   aayan2024.github.io/h4d35
+
+
+"The scariest thing about software engineering
+ is that it works."
+</pre>
+                </div>
+            </article>
+
+
+            <!-- projects.txt -->
+            <article class="page" id="page-projects">
+                <div class="file-meta">projects.txt — last modified Dec 2026 — 3.1kb</div>
+                <div class="file-body">
+<pre>
+PROJECTS
+——————————
+
+Things I built. Some finished, some not.
+All of them taught me something.
+
+
+[1]  DDoS Attack Map
+     ————————————————
+     Real-time visualisation of distributed denial-of-service
+     attack traffic across global network nodes.
+     Plots live attack vectors on a world map.
+     Built when I wanted to see the internet bleeding.
+
+     stack   — Python, JavaScript, WebSockets
+     status  — live, https://cyber-intelligence-observatory.onrender.com/globe
+     repo    → github.com/Aayan2024/ddos-attack-map
+
+
+[2]  DeepToxAI
+     ——————————
+     Toxic vs non-toxic protein classifier.
+     Fine-tuned ProtBERT + custom MLP head,
+     wrapped in a Streamlit interface,
+     deployed on AWS with Docker + Kubernetes.
+     Built for a cloud computing course.
+     Ended up being something I'm actually proud of.
+
+     stack   — Python, PyTorch, HuggingFace, AWS, Docker
+     status  — deployed
+     repo    → github.com/Aayan2024
+
+
+[3]  Prostate MRI Segmentation
+     ——————————————————————————
+     Deep learning project on scanner-induced domain shift
+     in prostate MRI segmentation.
+     Best model: Residual Attention U-Net.
+     Evaluated on ProstateX and PI-CAI datasets.
+     The kind of project that makes you realise
+     medical imaging is both beautiful and terrifying.
+
+     stack   — Python, PyTorch, MONAI
+     status  — research / complete
+
+
+[4]  Nile
+     ——————
+     Event stall management SaaS.
+     QR-code checkout, themed sub-sites,
+     tier-based vendor access.
+     Built because every college fest has the same
+     broken spreadsheet problem.
+
+     stack   — in progress
+     status  — building
+
+
+[5]  h4d35 (this site)
+     ——————————————————
+     A retro-horror personal site with a skeleton
+     that walks to a desk, sits down, and types.
+     Because why not.
+
+     stack   — HTML, CSS, JavaScript, GSAP
+     status  — ongoing
+     live    → aayan2024.github.io/h4d35
+</pre>
+                </div>
+            </article>
+
+
+            <!-- tech stack.txt -->
+            <article class="page" id="page-techstack">
+                <div class="file-meta">tech stack.txt — last modified Dec 2026 — 1.8kb</div>
+                <div class="file-body">
+<pre>
+TECH STACK
+————————————
+
+Not a resume. Just what I actually use.
+
+
+LANGUAGES
+——————————
+
+  Python          daily driver. ml, scripting, backend.
+  JavaScript      for anything that needs to move.
+  TypeScript      when JavaScript becomes a problem.
+  C / C++         university. pain. growth.
+  SQL             more than I'd like to admit.
+  Bash            enough to be dangerous.
+
+
+FRAMEWORKS & LIBRARIES
+————————————————————————
+
+  PyTorch         deep learning. the good one.
+  HuggingFace     transformers, datasets, all of it.
+  MONAI           medical imaging specifically.
+  Streamlit       fastest way to make ML look alive.
+  GSAP            animation. nothing else comes close.
+  React           when the project demands it.
+
+
+INFRASTRUCTURE
+———————————————
+
+  Docker          containers. reproducibility. sanity.
+  Kubernetes      orchestration. less sanity.
+  AWS             EC2, S3, the usual suspects.
+  GitHub Actions  CI/CD. deploy on push. live with it.
+  GitHub Pages    free hosting. this site runs on it.
+
+
+TOOLS
+——————
+
+  VS Code         editor. always.
+  Neovim          when I'm feeling dramatic.
+  Git             obvious.
+  Postman         API testing.
+  Figma           when design matters enough to plan it.
+
+
+CURRENTLY LEARNING
+———————————————————
+
+  Denuvo            because suffering builds character (on the security side, pls dont report me)
+  cuda programming  NVIDIA, chips, GPU, (ya don't ask me further)
+</pre>
+                </div>
+            </article>
+
+
+            <!-- crazy ideas.txt -->
+            <article class="page" id="page-crazyideas">
+                <div class="file-meta">crazy ideas.txt — last modified Dec 2026 — 2.4kb</div>
+                <div class="file-body">
+<pre>
+CRAZY IDEAS
+—————————————
+
+Things I want to build.
+No timeline. No promises.
+Just the list.
+
+Rate whichever ones you like.
+Leave a note at the bottom if something
+sticks with you.
+</pre>
+
+                    <!-- IDEA LIST WITH RATINGS -->
+                    <div class="ideas-list">
+
+                        <div class="idea-item" data-id="idea-1">
+                            <div class="idea-text">
+                                <span class="idea-status">[ ]</span>
+                                A website that gets harder to use the longer
+                                you stay on it. Font shrinks. Links move.
+                                Background slowly dims. Logout button disappears.
+                            </div>
+                            <div class="idea-rating">
+                                <span class="rating-label">rate this</span>
+                                <div class="rating-boxes">
+                                    <button class="rbox" data-val="1">1</button>
+                                    <button class="rbox" data-val="2">2</button>
+                                    <button class="rbox" data-val="3">3</button>
+                                    <button class="rbox" data-val="4">4</button>
+                                    <button class="rbox" data-val="5">5</button>
+                                    <button class="rbox" data-val="6">6</button>
+                                    <button class="rbox" data-val="7">7</button>
+                                    <button class="rbox" data-val="8">8</button>
+                                    <button class="rbox" data-val="9">9</button>
+                                    <button class="rbox" data-val="10">10</button>
+                                </div>
+                                <span class="rating-chosen"></span>
+                            </div>
+                        </div>
+
+                        <div class="idea-item" data-id="idea-2">
+                            <div class="idea-text">
+                                <span class="idea-status">[ ]</span>
+                                A local LLM that only speaks in Junji Ito
+                                panel descriptions. You ask it anything.
+                                It responds with surreal body horror.
+                            </div>
+                            <div class="idea-rating">
+                                <span class="rating-label">rate this</span>
+                                <div class="rating-boxes">
+                                    <button class="rbox" data-val="1">1</button>
+                                    <button class="rbox" data-val="2">2</button>
+                                    <button class="rbox" data-val="3">3</button>
+                                    <button class="rbox" data-val="4">4</button>
+                                    <button class="rbox" data-val="5">5</button>
+                                    <button class="rbox" data-val="6">6</button>
+                                    <button class="rbox" data-val="7">7</button>
+                                    <button class="rbox" data-val="8">8</button>
+                                    <button class="rbox" data-val="9">9</button>
+                                    <button class="rbox" data-val="10">10</button>
+                                </div>
+                                <span class="rating-chosen"></span>
+                            </div>
+                        </div>
+
+                        <div class="idea-item" data-id="idea-3">
+                            <div class="idea-text">
+                                <span class="idea-status">[ ]</span>
+                                An operating system theme that looks exactly
+                                like a corrupted 1992 Macintosh.
+                                Fully functional. Just unsettling.
+                            </div>
+                            <div class="idea-rating">
+                                <span class="rating-label">rate this</span>
+                                <div class="rating-boxes">
+                                    <button class="rbox" data-val="1">1</button>
+                                    <button class="rbox" data-val="2">2</button>
+                                    <button class="rbox" data-val="3">3</button>
+                                    <button class="rbox" data-val="4">4</button>
+                                    <button class="rbox" data-val="5">5</button>
+                                    <button class="rbox" data-val="6">6</button>
+                                    <button class="rbox" data-val="7">7</button>
+                                    <button class="rbox" data-val="8">8</button>
+                                    <button class="rbox" data-val="9">9</button>
+                                    <button class="rbox" data-val="10">10</button>
+                                </div>
+                                <span class="rating-chosen"></span>
+                            </div>
+                        </div>
+
+                        <div class="idea-item" data-id="idea-4">
+                            <div class="idea-text">
+                                <span class="idea-status">[ ]</span>
+                                A browser extension that replaces every
+                                LinkedIn post with a random haiku.
+                                Same energy. More honest.
+                            </div>
+                            <div class="idea-rating">
+                                <span class="rating-label">rate this</span>
+                                <div class="rating-boxes">
+                                    <button class="rbox" data-val="1">1</button>
+                                    <button class="rbox" data-val="2">2</button>
+                                    <button class="rbox" data-val="3">3</button>
+                                    <button class="rbox" data-val="4">4</button>
+                                    <button class="rbox" data-val="5">5</button>
+                                    <button class="rbox" data-val="6">6</button>
+                                    <button class="rbox" data-val="7">7</button>
+                                    <button class="rbox" data-val="8">8</button>
+                                    <button class="rbox" data-val="9">9</button>
+                                    <button class="rbox" data-val="10">10</button>
+                                </div>
+                                <span class="rating-chosen"></span>
+                            </div>
+                        </div>
+
+                        <div class="idea-item" data-id="idea-5">
+                            <div class="idea-text">
+                                <span class="idea-status">[ ]</span>
+                                A network packet visualiser that renders
+                                your internet traffic as a live watercolour
+                                painting. Attacks look like storms.
+                            </div>
+                            <div class="idea-rating">
+                                <span class="rating-label">rate this</span>
+                                <div class="rating-boxes">
+                                    <button class="rbox" data-val="1">1</button>
+                                    <button class="rbox" data-val="2">2</button>
+                                    <button class="rbox" data-val="3">3</button>
+                                    <button class="rbox" data-val="4">4</button>
+                                    <button class="rbox" data-val="5">5</button>
+                                    <button class="rbox" data-val="6">6</button>
+                                    <button class="rbox" data-val="7">7</button>
+                                    <button class="rbox" data-val="8">8</button>
+                                    <button class="rbox" data-val="9">9</button>
+                                    <button class="rbox" data-val="10">10</button>
+                                </div>
+                                <span class="rating-chosen"></span>
+                            </div>
+                        </div>
+
+                        <div class="idea-item" data-id="idea-6">
+                            <div class="idea-text">
+                                <span class="idea-status">[ ]</span>
+                                A chess engine that plays perfectly but
+                                also narrates the game like a 1920s radio
+                                sports commentator who is slowly losing
+                                his mind.
+                            </div>
+                            <div class="idea-rating">
+                                <span class="rating-label">rate this</span>
+                                <div class="rating-boxes">
+                                    <button class="rbox" data-val="1">1</button>
+                                    <button class="rbox" data-val="2">2</button>
+                                    <button class="rbox" data-val="3">3</button>
+                                    <button class="rbox" data-val="4">4</button>
+                                    <button class="rbox" data-val="5">5</button>
+                                    <button class="rbox" data-val="6">6</button>
+                                    <button class="rbox" data-val="7">7</button>
+                                    <button class="rbox" data-val="8">8</button>
+                                    <button class="rbox" data-val="9">9</button>
+                                    <button class="rbox" data-val="10">10</button>
+                                </div>
+                                <span class="rating-chosen"></span>
+                            </div>
+                        </div>
+
+                        <div class="idea-item" data-id="idea-7">
+                            <div class="idea-text">
+                                <span class="idea-status">[ ]</span>
+                                A personal finance tracker that speaks only
+                                in dramatic 19th century prose.
+                                "You have squandered eleven rupees on sustenance."
+                            </div>
+                            <div class="idea-rating">
+                                <span class="rating-label">rate this</span>
+                                <div class="rating-boxes">
+                                    <button class="rbox" data-val="1">1</button>
+                                    <button class="rbox" data-val="2">2</button>
+                                    <button class="rbox" data-val="3">3</button>
+                                    <button class="rbox" data-val="4">4</button>
+                                    <button class="rbox" data-val="5">5</button>
+                                    <button class="rbox" data-val="6">6</button>
+                                    <button class="rbox" data-val="7">7</button>
+                                    <button class="rbox" data-val="8">8</button>
+                                    <button class="rbox" data-val="9">9</button>
+                                    <button class="rbox" data-val="10">10</button>
+                                </div>
+                                <span class="rating-chosen"></span>
+                            </div>
+                        </div>
+
+                        <div class="idea-item" data-id="idea-8">
+                            <div class="idea-text">
+                                <span class="idea-status">[ ]</span>
+                                An API that returns the exact Wikipedia
+                                article a person would go down a rabbit hole
+                                on based on their current mood.
+                            </div>
+                            <div class="idea-rating">
+                                <span class="rating-label">rate this</span>
+                                <div class="rating-boxes">
+                                    <button class="rbox" data-val="1">1</button>
+                                    <button class="rbox" data-val="2">2</button>
+                                    <button class="rbox" data-val="3">3</button>
+                                    <button class="rbox" data-val="4">4</button>
+                                    <button class="rbox" data-val="5">5</button>
+                                    <button class="rbox" data-val="6">6</button>
+                                    <button class="rbox" data-val="7">7</button>
+                                    <button class="rbox" data-val="8">8</button>
+                                    <button class="rbox" data-val="9">9</button>
+                                    <button class="rbox" data-val="10">10</button>
+                                </div>
+                                <span class="rating-chosen"></span>
+                            </div>
+                        </div>
+
+                        <div class="idea-item" data-id="idea-9">
+                            <div class="idea-text">
+                                <span class="idea-status">[ ]</span>
+                                A webcomic generated entirely from my
+                                commit messages. Automatic. Weekly.
+                                Probably incomprehensible.
+                            </div>
+                            <div class="idea-rating">
+                                <span class="rating-label">rate this</span>
+                                <div class="rating-boxes">
+                                    <button class="rbox" data-val="1">1</button>
+                                    <button class="rbox" data-val="2">2</button>
+                                    <button class="rbox" data-val="3">3</button>
+                                    <button class="rbox" data-val="4">4</button>
+                                    <button class="rbox" data-val="5">5</button>
+                                    <button class="rbox" data-val="6">6</button>
+                                    <button class="rbox" data-val="7">7</button>
+                                    <button class="rbox" data-val="8">8</button>
+                                    <button class="rbox" data-val="9">9</button>
+                                    <button class="rbox" data-val="10">10</button>
+                                </div>
+                                <span class="rating-chosen"></span>
+                            </div>
+                        </div>
+
+                        <div class="idea-item" data-id="idea-10">
+                            <div class="idea-text">
+                                <span class="idea-status idea-done">[x]</span>
+                                h4d35 — a retro horror personal website.
+                                (done. ongoing. never finished.)
+                            </div>
+                            <div class="idea-rating">
+                                <span class="rating-label">rate this</span>
+                                <div class="rating-boxes">
+                                    <button class="rbox" data-val="1">1</button>
+                                    <button class="rbox" data-val="2">2</button>
+                                    <button class="rbox" data-val="3">3</button>
+                                    <button class="rbox" data-val="4">4</button>
+                                    <button class="rbox" data-val="5">5</button>
+                                    <button class="rbox" data-val="6">6</button>
+                                    <button class="rbox" data-val="7">7</button>
+                                    <button class="rbox" data-val="8">8</button>
+                                    <button class="rbox" data-val="9">9</button>
+                                    <button class="rbox" data-val="10">10</button>
+                                </div>
+                                <span class="rating-chosen"></span>
+                            </div>
+                        </div>
+
+                    </div><!-- end ideas-list -->
+
+
+                    <!-- COMMENT SECTION -->
+                    <div class="comment-section">
+                        <div class="comment-rule"></div>
+                        <div class="comment-heading">leave a note</div>
+                        <div class="comment-sub">what stuck with you? what do you want built first?<br>good submissions get added to this page.</div>
+
+                        <form class="comment-form"
+                              action="https://formspree.io/f/mqpbadlo"
+                              method="POST">
+
+                            <!-- Hidden field: carries all ratings on submit -->
+                            <input type="hidden" name="ratings" id="ratings-payload">
+
+                            <div class="cf-row">
+                                <label for="cf-name">name</label>
+                                <input type="text" id="cf-name" name="name"
+                                       placeholder="your name" required autocomplete="off" spellcheck="false">
+                            </div>
+
+                            <div class="cf-row">
+                                <label for="cf-social">social / site <span class="cf-opt">(optional)</span></label>
+                                <input type="text" id="cf-social" name="social"
+                                       placeholder="@handle or https://..." autocomplete="off" spellcheck="false">
+                            </div>
+
+                            <div class="cf-row">
+                                <label for="cf-comment">your note</label>
+                                <textarea id="cf-comment" name="comment" rows="4"
+                                          placeholder="what you liked, what you'd change, what you want me to build..." required spellcheck="false"></textarea>
+                            </div>
+
+                            <button type="submit" class="cf-submit">send it →</button>
+                            <div class="cf-sent hidden">got it. thanks.</div>
+
+                        </form>
+                    </div>
+
+                </div>
+            </article>
+
+
+            <!-- blogs.txt -->
+            <article class="page" id="page-blogs">
+                <div class="file-meta">blogs.txt — last modified Dec 2026 — 2.0kb</div>
+                <div class="file-body">
+<pre>
+BLOGS
+———————
+
+Thoughts. Dev logs. Things I figured out
+the hard way.
+
+
+————————————————————————————————————————————
+001 / on building things that don't work yet
+     Dec 2026
+————————————————————————————————————————————
+
+Most of my projects are unfinished.
+
+Not because I gave up. Because I started
+something else. There's a version of this
+that's a character flaw and a version
+where it's just how creative people work.
+
+I'm choosing to believe the second one.
+
+The DDoS map took three false starts.
+The protein classifier broke in ways I didn't
+know proteins could break. The Nile platform
+is currently a folder full of half-written
+database schemas and an ambition problem.
+
+The thing I've learned is that the unfinished
+versions teach you more than the shipped ones.
+Every abandoned branch is a lesson in disguise.
+
+Ship anyway. Abandon anyway. Keep going.
+
+
+————————————————————————————————————————————
+002 / why I built a retro horror personal site
+     Nov 2026
+————————————————————————————————————————————
+
+Every developer portfolio looks the same.
+
+Dark background. Cards. "About Me." "Skills."
+GitHub logo. LinkedIn link.
+Maybe a hero section with a gradient.
+
+I wanted mine to feel like something
+you discovered rather than something
+you visited.
+
+So I built a skull you have to click,
+a skeleton that walks to a desk,
+a 1930s terminal that boots up
+and asks what you want.
+
+Is it practical? No.
+Does it communicate my technical skills
+in a clean, scannable format? Also no.
+
+Does it make people stay longer
+than they planned to? Yes.
+
+That felt like the right trade.
+
+
+————————————————————————————————————————————
+More entries loading...
+————————————————————————————————————————————
+</pre>
+                </div>
+            </article>
+
+        </main>
+
+        <footer>
+            <span>aayan · 2026</span>
+            <span>built with html, css, js · hosted on github pages</span>
+        </footer>
+
+    </div>
+
+    <script src="app.js"></script>
 </body>
 </html>

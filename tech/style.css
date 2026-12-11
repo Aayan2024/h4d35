@@ -1,4 +1,500 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap');
-:root{--red:#970b08;--red2:#bd2015;--ink:#180e0e;--cream:#f0c99d;--muted:#c18e76;--line:#d34a30}*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#920905;color:var(--cream);font-family:'IBM Plex Mono',monospace}body{background:radial-gradient(ellipse at 50% 30%,#a90d08 0,#920905 55%,#790704 100%);padding:22px 18px}.shell{width:min(1120px,100%);margin:auto}.topbar{height:42px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(245,177,126,.22);margin-bottom:18px}.back{color:#d8a18a;text-decoration:none;font-size:11px}.back:hover{color:#fff}.brand{font-weight:700;letter-spacing:5px;font-size:16px;color:#f3c89c}.brand span{color:#ff5c35}.status{font-size:9px;letter-spacing:1px;color:#e6a184}.status i{display:inline-block;width:6px;height:6px;background:#f25c35;border-radius:50%;margin-right:7px;box-shadow:0 0 10px #ff5a2b}.game-frame{position:relative;width:100%;aspect-ratio:16/9;min-height:360px;overflow:hidden;border:1px solid #d64b2d;background:#8f0b08;box-shadow:0 16px 55px #39040180;image-rendering:pixelated}canvas{display:block;width:100%;height:100%;image-rendering:pixelated}.scanlines{pointer-events:none;position:absolute;inset:0;z-index:2;background:repeating-linear-gradient(to bottom,transparent 0px,rgba(20,0,0,.08) 1px,transparent 3px);opacity:.28}.screen{position:absolute;inset:0;z-index:4;display:grid;place-items:center;background:linear-gradient(90deg,rgba(65,0,0,.25),rgba(65,0,0,.42)),rgba(90,0,0,.08)}.screen-card{width:min(560px,90%);text-align:center;padding:25px 28px;background:rgba(28,12,12,.86);border:1px solid #c94a2d;box-shadow:8px 8px 0 rgba(28,5,5,.5)}.eyebrow,.micro,.tiny-label{font-size:9px;letter-spacing:2px;color:#d9896b}.screen h1{font-size:clamp(42px,8vw,76px);letter-spacing:8px;line-height:1;margin:8px 0;color:#f3c99b;text-shadow:4px 4px #4d0907}.screen h1 span{color:#f35a37}.intro-copy{font-size:12px;line-height:1.9;color:#e4b99b}.pixel-gate{height:100px;display:flex;align-items:end;justify-content:center;margin:16px auto 12px}.gate-arch{width:72px;height:92px;border:8px solid #55504b;border-bottom:0;border-radius:38px 38px 0 0;background:#252020;padding:7px 7px 0;box-shadow:0 0 0 4px #211414}.gate-door{height:78px;background:repeating-linear-gradient(90deg,#4b2922 0 9px,#60372a 9px 12px);border:4px solid #b36b3e;display:grid;place-items:center;color:#ffc56e;font-size:20px;box-shadow:inset 0 0 0 3px #301814}.primary,.secondary{font:600 10px 'IBM Plex Mono';letter-spacing:1.3px;padding:12px 17px;border:1px solid #e85b35;cursor:pointer;background:#b62a18;color:#ffe0b9;box-shadow:3px 3px 0 #4a100c;transition:transform .12s,filter .12s}.primary:hover,.secondary:hover{filter:brightness(1.2);transform:translate(-1px,-1px)}.primary span{margin-left:12px}.secondary{background:#30201e;border-color:#92604b}.micro{font-size:8px;margin:14px 0 0;color:#9d7261}.hud{position:absolute;z-index:3;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:linear-gradient(#210d0ddd,transparent);pointer-events:none}.hud-left,.hud-right{min-width:120px}.hearts{font-size:17px;color:#ff6447;letter-spacing:3px;margin-top:3px;text-shadow:1px 1px #390600}.location{font-size:10px;letter-spacing:2px;color:#f4cda4;text-shadow:1px 2px #300}.hud-right{text-align:right;font-size:11px}.hidden{display:none!important}.dialogue,.battle{position:absolute;z-index:6;left:50%;bottom:18px;transform:translateX(-50%);width:min(760px,94%);padding:15px 18px;background:rgba(23,13,14,.96);border:1px solid #c85a3a;box-shadow:5px 5px 0 #310a08;color:#f1d0aa}.speaker-row{display:flex;align-items:center;gap:12px;border-bottom:1px solid #59302a;padding-bottom:9px}.speaker-row img{width:52px;height:52px;object-fit:contain;image-rendering:pixelated;background:#3a1c1a}.speaker-name{font-size:12px;letter-spacing:1.5px;color:#ffb27e}.speaker-role{font-size:9px;color:#ad8071;margin-top:4px}.close{margin-left:auto;align-self:flex-start;background:none;border:0;color:#d8a18a;font-size:22px;cursor:pointer}.dialogue p{font-size:12px;line-height:1.7;min-height:34px;margin:12px 0}.choices{display:flex;flex-wrap:wrap;gap:8px}.choices button{font:10px 'IBM Plex Mono';padding:8px 10px;color:#f1c9a5;background:#39201d;border:1px solid #86503d;cursor:pointer}.choices button:hover{background:#673025}.battle{width:min(540px,94%);bottom:50%;transform:translate(-50%,50%)}.battle-title{font-size:10px;letter-spacing:2px;color:#ff9069;border-bottom:1px solid #64372d;padding-bottom:9px}.battle-scene{display:flex;align-items:center;gap:22px;padding:18px 0}.battle-scene img{width:110px;height:110px;object-fit:contain;image-rendering:pixelated;background:#311c1b}.enemy-name{font-size:13px;color:#f5c49b;letter-spacing:1px}.enemy-health{height:8px;background:#50201c;margin:10px 0;width:190px;border:1px solid #8a4030}.enemy-health span{display:block;height:100%;width:100%;background:#e54c38}.battle-scene p{font-size:10px;color:#c69b82;line-height:1.5}.battle-actions{display:flex;gap:8px;flex-wrap:wrap}.toast{position:absolute;z-index:8;top:64px;left:50%;transform:translateX(-50%);background:#211211;border:1px solid #c34c31;color:#ffd2a5;padding:9px 14px;font-size:10px;box-shadow:3px 3px #410b08}.foot{display:flex;justify-content:space-between;gap:12px;padding:13px 2px;color:#d1947b;font-size:8px;letter-spacing:1px}.foot span:last-child{opacity:.65}@media(max-width:650px){body{padding:10px}.topbar{margin-bottom:10px}.status{font-size:7px}.game-frame{aspect-ratio:4/3;min-height:440px}.foot{font-size:7px;flex-wrap:wrap}.screen-card{padding:16px}.dialogue p{font-size:11px}.battle-scene img{width:78px;height:78px}.hud{padding:8px}.location{font-size:8px}}
-.hero-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:16px 0;max-height:220px;overflow:auto;padding:4px}.hero-option{min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:7px 3px;background:#301817;border:1px solid #59302a;color:#dcb293;cursor:pointer;font:9px 'IBM Plex Mono'}.hero-option img{width:48px;height:58px;object-fit:contain;image-rendering:pixelated}.hero-option.chosen{border:1px solid #ff8152;background:#55231d;box-shadow:0 0 0 2px #a63c25}.select-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:9px;color:#e5ae88}.keycap{display:inline-block;border:1px solid #96533c;background:#2c1716;padding:7px 9px;color:#f2c49b;font-size:9px}
-@media(max-width:600px){.hero-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;max-height:190px}.hero-option img{width:36px;height:44px}.hero-option{font-size:7px}.select-footer{font-size:8px}}
+/* ============================================================
+   h4d35 — style.css
+   IBM Plex Mono · paper + hellfire themes
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap');
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ---- PAPER (default) ---- */
+:root {
+    --bg:         #f0ece4;
+    --bg-surface: #e8e4dc;
+    --ink:        #242220;
+    --ink-mid:    #6b6966;
+    --ink-faint:  #aaa9a5;
+    --accent:     #c0392b;
+    --rule:       #d6d2cb;
+    --mono:       'IBM Plex Mono', monospace;
+    --toggle-bg:  #1a1a1a;
+    --toggle-fg:  #f0ece4;
+}
+
+/* ---- HELLFIRE ---- */
+html.hellfire {
+    --bg:         #8b0000;
+    --bg-surface: #6b0000;
+    --ink:        #ffda87;
+    --ink-mid:    #e8b4a0;
+    --ink-faint:  #c47860;
+    --accent:     #ff2200;
+    --rule:       #a01010;
+    --toggle-bg:  #0a0a0a;
+    --toggle-fg:  #ff2200;
+}
+
+html {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+body {
+    min-height: 100vh;
+}
+
+/* ---- SITE WRAP ---- */
+.site-wrap {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+}
+
+
+/* ---- HEADER ---- */
+header {
+    margin-bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+}
+
+.path {
+    font-size: 11px;
+    color: var(--ink-faint);
+    letter-spacing: 0.04em;
+}
+
+/* ---- HELLFIRE TOGGLE ---- */
+#hellfire-toggle {
+    font-family: var(--mono);
+    font-size: 11px;
+    background: var(--toggle-bg);
+    color: var(--toggle-fg);
+    border: none;
+    padding: 4px 10px;
+    cursor: pointer;
+    letter-spacing: 0.08em;
+    transition: background 0.2s, color 0.2s;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+#hellfire-toggle:hover {
+    opacity: 0.8;
+}
+
+html.hellfire #hellfire-toggle {
+    background: #0a0a0a;
+    color: #ff2200;
+    box-shadow: 0 0 8px rgba(255,34,0,0.3);
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    border-bottom: 1px solid var(--rule);
+    transition: border-color 0.3s;
+}
+
+.file-tab {
+    font-family: var(--mono);
+    font-size: 13px;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--ink-mid);
+    padding: 8px 16px 7px;
+    cursor: pointer;
+    margin-bottom: -1px;
+    transition: color 0.15s, border-color 0.15s;
+    white-space: nowrap;
+}
+
+.file-tab:hover {
+    color: var(--ink);
+}
+
+.file-tab.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+
+/* ---- PAGES ---- */
+.page {
+    display: none;
+    animation: fade-in 0.18s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.file-meta {
+    font-size: 11px;
+    color: var(--ink-faint);
+    margin-bottom: 32px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--rule);
+    letter-spacing: 0.03em;
+    transition: color 0.3s, border-color 0.3s;
+}
+
+.file-body pre {
+    font-family: var(--mono);
+    font-size: 13.5px;
+    line-height: 1.85;
+    color: var(--ink);
+    white-space: pre-wrap;
+    word-break: break-word;
+    max-width: 68ch;
+    transition: color 0.3s;
+}
+
+
+/* ---- FOOTER ---- */
+footer {
+    margin-top: 72px;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--ink-faint);
+    transition: color 0.3s, border-color 0.3s;
+}
+
+/* hellfire footer ember glow */
+html.hellfire footer {
+    text-shadow: 0 0 12px rgba(255,80,0,0.4);
+}
+
+
+/* ---- HELLFIRE BODY EFFECTS ---- */
+
+/* subtle radial gradient — fire from below */
+html.hellfire body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(
+        ellipse at 50% 110%,
+        rgba(255, 60, 0, 0.18) 0%,
+        transparent 65%
+    );
+    pointer-events: none;
+    z-index: 0;
+}
+
+html.hellfire .site-wrap {
+    position: relative;
+    z-index: 1;
+}
+
+/* ember flicker on accent text */
+html.hellfire .file-tab.active {
+    text-shadow: 0 0 8px rgba(255,34,0,0.6);
+}
+
+/* rule lines glow faintly */
+html.hellfire nav {
+    border-bottom-color: #a01010;
+    box-shadow: 0 1px 0 rgba(255,34,0,0.15);
+}
+
+html.hellfire .file-meta {
+    border-bottom-color: #a01010;
+}
+
+html.hellfire footer {
+    border-top-color: #a01010;
+}
+
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 520px) {
+    html { font-size: 13px; }
+    .site-wrap { padding: 32px 16px 60px; }
+    nav { gap: 0; }
+    .file-tab { padding: 8px 10px 7px; font-size: 12px; }
+    footer { flex-direction: column; gap: 4px; }
+    .header-top { align-items: center; }
+}
+
+/* ---- SELECTION ---- */
+::selection {
+    background: rgba(192, 57, 43, 0.18);
+    color: var(--ink);
+}
+
+html.hellfire ::selection {
+    background: rgba(255, 34, 0, 0.3);
+    color: #fff;
+}
+
+/* ---- FOCUS ---- */
+.file-tab:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+#hellfire-toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* ---- REDUCED MOTION ---- */
+@media (prefers-reduced-motion: reduce) {
+    .page { animation: none; }
+    html, html.hellfire body::before { transition: none; }
+}
+
+
+/* ============================================================
+   CRAZY IDEAS — ratings + comment section
+   ============================================================ */
+
+.ideas-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 8px;
+}
+
+.idea-item {
+    padding: 18px 0 16px;
+    border-bottom: 1px solid var(--rule);
+    transition: border-color 0.3s;
+}
+
+.idea-text {
+    font-family: var(--mono);
+    font-size: 13.5px;
+    line-height: 1.85;
+    color: var(--ink);
+    max-width: 68ch;
+    margin-bottom: 12px;
+    transition: color 0.3s;
+}
+
+.idea-status {
+    color: var(--ink-mid);
+    margin-right: 6px;
+    font-size: 12px;
+}
+
+.idea-done {
+    color: var(--accent);
+}
+
+/* Rating row */
+.idea-rating {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.rating-label {
+    font-size: 10px;
+    color: var(--ink-faint);
+    letter-spacing: 0.08em;
+    text-transform: lowercase;
+    white-space: nowrap;
+}
+
+.rating-boxes {
+    display: flex;
+    gap: 4px;
+}
+
+.rbox {
+    font-family: var(--mono);
+    font-size: 11px;
+    width: 26px;
+    height: 26px;
+    background: transparent;
+    border: 1px solid var(--rule);
+    color: var(--ink-faint);
+    cursor: pointer;
+    transition: background 0.12s, color 0.12s, border-color 0.12s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    line-height: 1;
+}
+
+.rbox:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.rbox.selected {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--paper);
+}
+
+html.hellfire .rbox.selected {
+    color: #fff;
+}
+
+/* fill boxes up to selected */
+.rbox.filled {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.rating-chosen {
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 0.06em;
+    min-width: 32px;
+}
+
+
+/* ---- COMMENT SECTION ---- */
+.comment-section {
+    margin-top: 48px;
+    padding-top: 0;
+    max-width: 68ch;
+}
+
+.comment-rule {
+    height: 1px;
+    background: var(--rule);
+    margin-bottom: 28px;
+    transition: background 0.3s;
+}
+
+.comment-heading {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--ink-mid);
+    text-transform: lowercase;
+    margin-bottom: 6px;
+}
+
+.comment-sub {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-faint);
+    line-height: 1.7;
+    margin-bottom: 28px;
+    transition: color 0.3s;
+}
+
+.comment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.cf-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.cf-row label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--ink-faint);
+    letter-spacing: 0.08em;
+    text-transform: lowercase;
+}
+
+.cf-opt {
+    color: var(--ink-faint);
+    opacity: 0.6;
+}
+
+.cf-row input,
+.cf-row textarea {
+    font-family: var(--mono);
+    font-size: 13px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--rule);
+    color: var(--ink);
+    padding: 6px 0;
+    outline: none;
+    resize: none;
+    transition: border-color 0.2s, color 0.3s;
+    line-height: 1.6;
+}
+
+.cf-row input:focus,
+.cf-row textarea:focus {
+    border-bottom-color: var(--accent);
+}
+
+.cf-row input::placeholder,
+.cf-row textarea::placeholder {
+    color: var(--ink-faint);
+    opacity: 0.5;
+}
+
+.cf-submit {
+    font-family: var(--mono);
+    font-size: 12px;
+    background: transparent;
+    border: 1px solid var(--rule);
+    color: var(--ink-mid);
+    padding: 8px 20px;
+    cursor: pointer;
+    letter-spacing: 0.06em;
+    align-self: flex-start;
+    transition: border-color 0.2s, color 0.2s;
+}
+
+.cf-submit:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.cf-sent {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.06em;
+}
+
+.cf-sent.hidden { display: none; }
+
+/* hellfire adjustments */
+html.hellfire .rbox {
+    border-color: #a01010;
+}
+
+html.hellfire .cf-row input,
+html.hellfire .cf-row textarea {
+    border-bottom-color: #a01010;
+}
