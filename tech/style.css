@@ -498,3 +498,82 @@ html.hellfire .cf-row input,
 html.hellfire .cf-row textarea {
     border-bottom-color: #a01010;
 }
+
+/* ============================================================
+   HELLGATE — quiet entrance on the original portfolio
+   ============================================================ */
+.home-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 148px;
+    align-items: center;
+    column-gap: 24px;
+    max-width: 100%;
+}
+.home-intro > pre { min-width: 0; }
+.hellgate-door {
+    width: 148px;
+    justify-self: end;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 4px;
+    color: var(--accent);
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    border: 0;
+    background: transparent;
+    transition: transform .2s ease;
+}
+.hellgate-door:hover, .hellgate-door:focus-visible {
+    transform: translateY(-4px);
+    outline: none;
+}
+.door-prompt {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .14em;
+    color: var(--accent);
+    white-space: nowrap;
+    animation: hellgate-prompt 1.4s steps(2,end) infinite;
+}
+.prompt-arrow {
+    display: inline-block;
+    margin-right: 5px;
+    font-size: 17px;
+    animation: hellgate-arrow .9s steps(2,end) infinite;
+}
+.door-art {
+    display: block;
+    width: 116px;
+    height: 145px;
+    object-fit: contain;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 0 5px rgba(255,177,32,.22));
+    transition: filter .2s ease, transform .2s ease;
+}
+.hellgate-door:hover .door-art, .hellgate-door:focus-visible .door-art {
+    filter: drop-shadow(0 0 14px rgba(255,190,42,.72));
+    transform: scale(1.035);
+}
+@keyframes hellgate-prompt { 0%,48%{opacity:1} 50%,100%{opacity:.58} }
+@keyframes hellgate-arrow { 0%,100%{transform:translate(0,0)} 50%{transform:translate(3px,3px)} }
+@media (max-width: 620px) {
+    .home-intro { grid-template-columns: minmax(0,1fr) 108px; column-gap: 8px; align-items: start; }
+    .hellgate-door { width: 108px; padding: 6px 0; }
+    .door-art { width: 88px; height: 112px; }
+    .door-prompt { font-size: 9px; }
+    .home-intro > pre { font-size: 11px; line-height: 1.75; }
+}
+@media (max-width: 390px) {
+    .home-intro { grid-template-columns: minmax(0,1fr) 88px; column-gap: 4px; }
+    .hellgate-door { width: 88px; }
+    .door-art { width: 74px; height: 96px; }
+    .door-prompt { font-size: 8px; }
+    .home-intro > pre { font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .door-prompt, .prompt-arrow { animation: none; }
+    .hellgate-door, .door-art { transition: none; }
+}
