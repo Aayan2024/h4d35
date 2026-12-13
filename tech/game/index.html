@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#920905">
+  <title>HELLGATE — a tiny adventure</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-frame" aria-label="Hellgate adventure game">
+    <canvas id="game" width="960" height="540" aria-label="Hellgate underworld game world"></canvas>
+    <div class="scanlines" aria-hidden="true"></div>
+    <div id="hud" class="hud hidden">
+      <div class="hud-left"><span class="tiny-label">SOUL</span><div id="health" class="hearts">♥ ♥ ♥</div></div>
+      <div id="location" class="location">THE ASHEN GATE</div>
+      <div class="hud-right"><span class="tiny-label">INVENTORY</span><span id="inventory">—</span></div>
+    </div>
+    <div id="transition" class="transition-screen">
+      <div class="transition-copy">SOME DOORS SHOULD STAY CLOSED</div>
+      <div class="transition-door-wrap"><img src="assets/objects/hellgate-door.svg" alt=""></div>
+      <div class="transition-sub">ENTERING HELLGATE...</div>
+    </div>
+    <div id="screen" class="screen hidden"></div>
+    <div id="dialogue" class="dialogue hidden">
+      <div class="speaker-row"><img id="speaker-img" alt=""><div><div id="speaker-name" class="speaker-name">THE WIZARD</div><div id="speaker-role" class="speaker-role">POTION KEEPER</div></div><button id="close-dialogue" class="close" aria-label="Close dialogue">×</button></div>
+      <p id="dialogue-text"></p><div id="dialogue-choices" class="choices"></div>
+    </div>
+    <div id="battle" class="battle hidden">
+      <div class="battle-title">A RUDE INTERRUPTION</div>
+      <div class="battle-scene"><img id="enemy-img" alt="Enemy"><div><div id="enemy-name" class="enemy-name">THE VAMPIRE</div><div class="enemy-health"><span id="enemy-health-fill"></span></div><p id="battle-copy">It looks hungry. You look inconvenient.</p></div></div>
+      <div class="battle-actions"><button id="attack" class="primary">ATTACK</button><button id="use-potion" class="secondary">USE POTION</button><button id="flee" class="secondary">TACTICAL RETREAT</button></div>
+    </div>
+    <div id="toast" class="toast hidden"></div>
+    <div id="touch-controls" class="touch-controls hidden" aria-label="Touch controls">
+      <div class="dpad"><button data-key="ArrowUp">▲</button><div><button data-key="ArrowLeft">◀</button><button data-key="ArrowDown">▼</button><button data-key="ArrowRight">▶</button></div></div>
+      <button id="touch-interact" class="touch-interact">E<br><small>INTERACT</small></button>
+    </div>
+  </main>
+  <script src="js/game.js"></script>
+</body>
+</html>
